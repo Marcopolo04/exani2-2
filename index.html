@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador EXANI II Completo - 11 Áreas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .option-item:hover { background-color: #f9fafb; transform: translateX(5px); transition: all 0.2s; }
+        .btn-disabled { opacity: 0.5; cursor: not-allowed; }
+        .timer-warning { animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body class="min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        
+        <!-- ENCABEZADO -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">📚 Simulador EXANI II</h1>
+            <p class="text-white text-opacity-90">11 Áreas de Conocimiento - 24 preguntas cada una</p>
+            <p class="text-white text-opacity-75 text-sm mt-2">Basado en guía completa con respuestas</p>
+        </div>
+
+        <!-- SELECTOR DE ÁREAS -->
+        <div id="area-selector" class="bg-white rounded-2xl shadow-2xl p-8 mb-8">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">🎯 Selecciona el área a evaluar</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Área 1: Comprensión Lectora -->
+                <button class="area-selector bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="1">
+                    <span class="text-3xl mb-2 block">📖</span>
+                    Comprensión Lectora<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 2: Estructura de la Lengua -->
+                <button class="area-selector bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="2">
+                    <span class="text-3xl mb-2 block">🔤</span>
+                    Estructura de la Lengua<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 3: Razonamiento Analítico -->
+                <button class="area-selector bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="3">
+                    <span class="text-3xl mb-2 block">🧠</span>
+                    Razonamiento Analítico<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 4: Razonamiento Matemático -->
+                <button class="area-selector bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="4">
+                    <span class="text-3xl mb-2 block">🧮</span>
+                    Razonamiento Matemático<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 5: Biología -->
+                <button class="area-selector bg-gradient-to-r from-green-700 to-green-800 hover:from-green-800 hover:to-green-900 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="5">
+                    <span class="text-3xl mb-2 block">🧬</span>
+                    Biología<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 6: Física -->
+                <button class="area-selector bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="6">
+                    <span class="text-3xl mb-2 block">⚛️</span>
+                    Física<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 7: Historia -->
+                <button class="area-selector bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="7">
+                    <span class="text-3xl mb-2 block">🏛️</span>
+                    Historia<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 8: Lenguaje Escrito -->
+                <button class="area-selector bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="8">
+                    <span class="text-3xl mb-2 block">✍️</span>
+                    Lenguaje Escrito<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 9: Literatura -->
+                <button class="area-selector bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="9">
+                    <span class="text-3xl mb-2 block">📜</span>
+                    Literatura<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 10: Matemáticas -->
+                <button class="area-selector bg-gradient-to-r from-blue-700 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="10">
+                    <span class="text-3xl mb-2 block">📐</span>
+                    Matemáticas<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+                
+                <!-- Área 11: Química -->
+                <button class="area-selector bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-semibold py-4 px-4 rounded-xl transition duration-200 transform hover:scale-105 shadow-lg" data-area="11">
+                    <span class="text-3xl mb-2 block">🧪</span>
+                    Química<br>
+                    <span class="text-sm opacity-90">24 preguntas</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- REGISTRO DEL ESTUDIANTE -->
+        <div id="student-registration" class="bg-white rounded-2xl shadow-2xl p-8 mb-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">📋 Registro del Estudiante</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nombre completo:</label>
+                    <input type="text" id="student-name" placeholder="Ej: Juan Pérez" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <button id="start-exam" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-4 px-6 rounded-lg transition duration-200 text-lg shadow-md">
+                    🚀 Comenzar Examen
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENIDO DEL EXAMEN -->
+        <div id="exam-content" class="bg-white rounded-2xl shadow-2xl p-8 hidden">
+            <!-- Cabecera del examen -->
+            <div class="flex justify-between items-center mb-6 pb-4 border-b">
+                <h2 id="exam-title" class="text-2xl font-bold text-gray-800">Examen</h2>
+                <div class="bg-gray-100 px-4 py-2 rounded-lg">
+                    <span class="font-mono text-xl" id="timer">01:30:00</span>
+                </div>
+            </div>
+            
+            <!-- Progreso -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                    <p class="text-sm text-gray-600">Respondidas</p>
+                    <p class="text-2xl font-bold text-blue-600"><span id="answered-count">0</span>/<span id="total-questions">24</span></p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg text-center">
+                    <p class="text-sm text-gray-600">Correctas</p>
+                    <p class="text-2xl font-bold text-green-600"><span id="correct-count">0</span>/<span id="total-questions2">24</span></p>
+                </div>
+            </div>
+            
+            <!-- Pregunta actual -->
+            <div class="mb-8">
+                <p id="question-text" class="text-lg text-gray-800 font-medium mb-4">Cargando pregunta...</p>
+                <div id="options-container" class="space-y-3">
+                    <!-- Las opciones se generan dinámicamente -->
+                </div>
+            </div>
+            
+            <!-- Botones de navegación -->
+            <div class="flex justify-between items-center mb-6">
+                <button id="prev-btn" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                    ◀ Anterior
+                </button>
+                <button id="next-btn" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Siguiente ▶
+                </button>
+            </div>
+            
+            <!-- Botones de acción -->
+            <div class="flex justify-between items-center">
+                <button id="finish-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200">
+                    ✅ Finalizar Examen
+                </button>
+                <button id="cancel-btn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg transition duration-200">
+                    ❌ Cancelar
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div id="results" class="bg-white rounded-2xl shadow-2xl p-8 text-center hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">📊 Resultados del Examen</h2>
+            <div id="score" class="text-2xl mb-8">
+                <!-- Resultados dinámicos -->
+            </div>
+            <div class="flex justify-center space-x-4">
+                <button id="another-exam" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition duration-200">
+                    🔄 Elegir otra área
+                </button>
+                <button id="home-btn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg transition duration-200">
+                    🏠 Volver al inicio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Elementos del DOM ---
+            const areaSelectors = document.querySelectorAll('.area-selector');
+            const studentRegistration = document.getElementById('student-registration');
+            const studentNameInput = document.getElementById('student-name');
+            const startExamBtn = document.getElementById('start-exam');
+            const examContent = document.getElementById('exam-content');
+            const examTitle = document.getElementById('exam-title');
+            const timerDisplay = document.getElementById('timer');
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtn = document.getElementById('finish-btn');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const answeredCount = document.getElementById('answered-count');
+            const correctCount = document.getElementById('correct-count');
+            const totalQuestionsSpan = document.getElementById('total-questions');
+            const totalQuestions2Span = document.getElementById('total-questions2');
+            const resultsDiv = document.getElementById('results');
+            const scoreDisplay = document.getElementById('score');
+            const anotherExamBtn = document.getElementById('another-exam');
+            const homeBtn = document.getElementById('home-btn');
+            const areaSelectorDiv = document.getElementById('area-selector');
+
+            // --- Estado de la aplicación ---
+            let currentArea = null;
+            let currentQuestionIndex = 0;
+            let userAnswers = [];
+            let examData = [];
+            let timerInterval = null;
+            let timeLeft = 5400; // 90 minutos
+            let studentName = '';
+
+            // --- BANCO DE PREGUNTAS (24 preguntas por área, basadas en el PDF) ---
+
+            // ÁREA 1: COMPRENSIÓN LECTORA (24 preguntas)
+            const comprensionLectora = [
+                {
+                    question: "De acuerdo con el texto sobre el Sol, si el Sol fuera un cuerpo ________ ya se habría extinguido hace mucho tiempo.",
+                    options: ["a) incoloro", "b) inanimado", "c) incandescente"],
+                    correct: 2
+                },
+                {
+                    question: "Constantemente, en el interior del Sol se transforma el:",
+                    options: ["a) helio en hidrógeno", "b) hidrógeno en helio", "c) uranio en hidrógeno"],
+                    correct: 1
+                },
+                {
+                    question: "La conclusión de que el Sol es un gigantesco reactor nuclear se debe a:",
+                    options: ["a) la nueva explicación de los geólogos y biólogos", "b) las investigaciones en física atómica y nuclear", "c) la idea de los antiguos griegos"],
+                    correct: 1
+                },
+                {
+                    question: "En el texto sobre Ukok, las características más sobresalientes de la momia del guerrero son:",
+                    options: ["a) el cabello y el tatuaje", "b) la vestimenta y las joyas", "c) el gorro y las botas"],
+                    correct: 0
+                },
+                {
+                    question: "De la región de Irán provienen los:",
+                    options: ["a) euroasiáticos", "b) rusos", "c) escitas"],
+                    correct: 2
+                },
+                {
+                    question: "La idea principal del párrafo 6 sobre Ukok se refiere a:",
+                    options: ["a) la descripción del guerrero", "b) la vida del guerrero", "c) la muerte del guerrero"],
+                    correct: 0
+                },
+                {
+                    question: "Selecciona la opción cuyo significado sea OPUESTO al de la palabra TRÉMULA: '...con mano TRÉMULA, los vestigios...'",
+                    options: ["a) fuerte", "b) incierta", "c) segura"],
+                    correct: 2
+                },
+                {
+                    question: "Selecciona la opción cuyo significado sea SIMILAR al de la palabra INCÓLUMES: '...han desafiado INCÓLUMES el paso de más de dos mil años...'",
+                    options: ["a) inescrutables", "b) impenetrables", "c) ilesas"],
+                    correct: 2
+                },
+                {
+                    question: "En el cuento 'Las dos vasijas', ¿cuántos personajes intervienen?",
+                    options: ["a) 3", "b) 2", "c) 4"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cuál era la actitud de la vasija que no tenía grietas?",
+                    options: ["a) De compañerismo", "b) De indiferencia", "c) De orgullo"],
+                    correct: 2
+                },
+                {
+                    question: "¿Por qué se disculpó con el aguador la vasija agrietada?",
+                    options: ["a) Estaba consciente de que mojaba el camino", "b) Se sentía imperfecta", "c) Porque el aguador solo obtenía la mitad del valor esperado"],
+                    correct: 2
+                },
+                {
+                    question: "La función de la lengua empleada en el texto sobre Lepidópteros es:",
+                    options: ["a) Poética", "b) Apelativa", "c) Referencial"],
+                    correct: 2
+                },
+                {
+                    question: "Los lepidópteros en su adultez son:",
+                    options: ["a) Las mariposas que conocemos", "b) Diurnas y nocturnas", "c) Rhopalocera y Heterocera"],
+                    correct: 0
+                },
+                {
+                    question: "En el texto sobre la televisión, la expresión 'sin embargo' tiene como propósito:",
+                    options: ["a) Precisar que la televisión no logra cabalmente su papel educador", "b) Señalar que la televisión no hace lo que debería en el campo educativo en general", "c) Señalar que la televisión aporta conocimientos básicos pero que no educa la sensibilidad artística"],
+                    correct: 0
+                },
+                {
+                    question: "Completa con información EXPLÍCITA del texto: 'A través de la televisión el pueblo puede...'",
+                    options: ["a) conocer y apreciar los fenómenos atmosféricos", "b) contar con información útil y actualizada", "c) saber sobre los alimentos básicos"],
+                    correct: 1
+                },
+                {
+                    question: "La lectura 'El asno y el cochino' es una:",
+                    options: ["a) fábula", "b) descripción", "c) narración"],
+                    correct: 0
+                },
+                {
+                    question: "En 'El asno y el cochino', los personajes son:",
+                    options: ["a) artesanos", "b) granjeros", "c) animales"],
+                    correct: 2
+                },
+                {
+                    question: "Cambia la actitud del asno porque:",
+                    options: ["a) es bueno trabajar", "b) gana su alimento", "c) matan al cerdo"],
+                    correct: 2
+                },
+                {
+                    question: "El hombre se diferencia del animal porque:",
+                    options: ["a) es consciente de su realidad y de su dignidad humana", "b) es consciente de su realidad y de sus limitaciones", "c) tiene un sentimiento de pertenencia"],
+                    correct: 0
+                },
+                {
+                    question: "El hombre toma conciencia de sí cuando:",
+                    options: ["a) conoce su origen", "b) aprende a hablar", "c) dice 'yo' por primera vez"],
+                    correct: 2
+                },
+                {
+                    question: "En el texto filosófico, ¿por qué el hombre 'se pierde' en el objeto conocido?",
+                    options: ["a) no es capaz de conocerlo", "b) lo está analizando", "c) es absorbido por lo que contempla"],
+                    correct: 2
+                },
+                {
+                    question: "Según el texto sobre el Sol, ¿cuántos años tiene el Sol aproximadamente?",
+                    options: ["a) 2,500 millones", "b) 5,000 millones", "c) 10,000 millones"],
+                    correct: 1
+                },
+                {
+                    question: "Según el texto sobre Ukok, ¿cuál era la temperatura en invierno en la meseta siberiana?",
+                    options: ["a) -10°C", "b) -20°C", "c) -30°C"],
+                    correct: 2
+                },
+                {
+                    question: "Según el texto sobre los lepidópteros, ¿qué tamaño pueden alcanzar algunas mariposas nocturnas?",
+                    options: ["a) 10 cm", "b) 20 cm", "c) 30 cm"],
+                    correct: 2
+                }
+            ];
+
+            // ÁREA 2: ESTRUCTURA DE LA LENGUA (24 preguntas)
+            const estructuraLengua = [
+                {
+                    question: "Identifica la función de la lengua que predomina en el texto: 'Los meteorólogos del Centro Nacional de Huracanes informaron que la tormenta tropical Gustav ha cobrado fuerza de huracán.'",
+                    options: ["a) Poética", "b) Apelativa", "c) Referencial"],
+                    correct: 2
+                },
+                {
+                    question: "¿Qué función de la lengua predomina en un anuncio publicitario?",
+                    options: ["a) Referencial", "b) Apelativa", "c) Metalingüística"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué forma de expresión de la lengua se utiliza en: 'La habitación donde me hallaba era muy amplia y alta. Tenía ventanas largas, estrechas y puntiagudas...'?",
+                    options: ["a) Narración", "b) Descripción", "c) Argumentación"],
+                    correct: 1
+                },
+                {
+                    question: "Para identificar el número de oraciones simples en un párrafo puede ser mediante el número de:",
+                    options: ["a) sustantivos", "b) verbos", "c) adjetivos"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuál de las siguientes opciones contiene una oración simple?",
+                    options: ["a) Dice mi mamá que si le compras un kilo de tortillas", "b) El jardín, lleno de flores y plantas de la época", "c) Comeremos a donde tú gustes"],
+                    correct: 2
+                },
+                {
+                    question: "¿Qué opción ejemplifica las oraciones relacionadas por subordinación?",
+                    options: ["a) Al mal paso dale prisa", "b) Beto escribe porque le gusta", "c) Ya es tarde, vete a tu casa"],
+                    correct: 1
+                },
+                {
+                    question: "En la oración 'La joven de dorada cabellera traía su hermoso jarrón', ¿cuál es el sujeto?",
+                    options: ["a) La joven", "b) La joven de dorada cabellera", "c) su hermoso jarrón"],
+                    correct: 1
+                },
+                {
+                    question: "Sustituye en la siguiente oración el sujeto tácito: 'Compramos todo lo que te gusta comer.'",
+                    options: ["a) tú y la tía", "b) tu abuelita y yo", "c) Juana y ella"],
+                    correct: 1
+                },
+                {
+                    question: "En la oración 'Las enormes olas iban y venían', ¿cuál es el núcleo del sujeto?",
+                    options: ["a) enormes", "b) olas", "c) venían"],
+                    correct: 1
+                },
+                {
+                    question: "Identifica la oración con predicado nominal:",
+                    options: ["a) El hombre se alegraba con la noticia", "b) El amanecer es bello", "c) El perro mordió la pelota"],
+                    correct: 1
+                },
+                {
+                    question: "En qué opción se subraya el objeto directo:",
+                    options: ["a) Los abuelos visitaron el Castillo de Chapultepec", "b) Las viejas casas fueron construidas hace muchos años", "c) El lago de Chapala fue estudiado por expertos"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cuál es la oración que posee modificador circunstancial?",
+                    options: ["a) Trajo el abuelo su automóvil", "b) Arreglaba el vestido con esmero", "c) Tú eres el amor de mi vida"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuáles son los accidentes gramaticales del verbo en la oración 'El alumno mostró su inconformidad'?",
+                    options: ["a) Indicativo, copretérito, singular, 3a. persona", "b) Indicativo, pretérito, singular, 3a. persona", "c) Subjuntivo, pretérito, singular, 3a. persona"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuál es la categoría gramatical de las palabras en negritas: 'Nada, pues, debo ni puedo contestar a los que en uso de su independencia y su razón me llaman necio, majadero o ignorante.'?",
+                    options: ["a) Sustantivos", "b) Adjetivos", "c) Adverbios"],
+                    correct: 1
+                },
+                {
+                    question: "Selecciona la opción con la puntuación correcta:",
+                    options: ["a) La rima es un poema breve conciso y sobrio que expresa viva y melodiosamente ideas o sentimientos melancólicos", "b) La rima es un poema breve, conciso y sobrio que expresa, viva y melodiosamente, ideas o sentimientos melancólicos", "c) La rima es un poema breve conciso y sobrio, que expresa viva y melodiosamente ideas o sentimientos melancólicos"],
+                    correct: 1
+                },
+                {
+                    question: "Lee con atención: 'Entonces él le preguntó A dónde crees que vas Y ella no dijo nada.' ¿Qué signos le faltan?",
+                    options: ["a) Punto y seguido y signo de interrogación", "b) Dos puntos y signo de interrogación", "c) Coma y signo de interrogación"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué enunciado contiene una preposición?",
+                    options: ["a) Algún día serás mayor", "b) El sobre está sobre la mesa", "c) Mi abuelo camina mucho"],
+                    correct: 1
+                },
+                {
+                    question: "Señala qué palabras deben escribirse con mayúscula inicial: '- pero capitán - protestó el negro -, yo sólo quiero ir a africá.'",
+                    options: ["a) Pero, Capitán, Negro, Yo, Sólo", "b) Pero, Capitán, Negro, Sólo, Africá", "c) Pero, Negro, Yo, Sólo, Africá"],
+                    correct: 1
+                },
+                {
+                    question: "¿En cuál de las siguientes frases se acentúa ortográficamente la palabra subrayada? 1) ¿Quieres una taza de te? 2) Este pastel es para mi 3) El estaba muy triste",
+                    options: ["a) 1 y 2", "b) 1 y 3", "c) 2 y 3"],
+                    correct: 0
+                },
+                {
+                    question: "Completa según el uso de la 'b' o 'v': cauti__, recreati__, reci__.",
+                    options: ["a) bo, vo, bo", "b) vo, bo, vo", "c) vo, vo, bo"],
+                    correct: 1
+                },
+                {
+                    question: "Completa según el uso de la 's', 'c' o 'z': conse__ión, a__otea, nau__eas.",
+                    options: ["a) s, s, c", "b) c, s, c", "c) s, z, c"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuál es la categoría gramatical de 'con' en la oración 'Se fue con su hermano'?",
+                    options: ["a) Conjunción", "b) Preposición", "c) Adverbio"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué tipo de conjunción es 'pero'?",
+                    options: ["a) Copulativa", "b) Adversativa", "c) Disyuntiva"],
+                    correct: 1
+                },
+                {
+                    question: "La palabra 'fácilmente' es un:",
+                    options: ["a) Adjetivo", "b) Adverbio", "c) Sustantivo"],
+                    correct: 1
+                }
+            ];
+
+            // ÁREA 3: RAZONAMIENTO ANALÍTICO (24 preguntas)
+            const razonamientoAnalitico = [
+                {
+                    question: "Complete la analogía: caballo : automóvil :: tierra : ?",
+                    options: ["a) superficie", "b) camino", "c) avión"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué número continúa la serie: 8, 2, 4, 6, 6, 8, 2, 4, 4, 6, 8, 2, __?",
+                    options: ["a) 2 4 6 8", "b) 4 6 2 8", "c) 6 8 4 2"],
+                    correct: 1
+                },
+                {
+                    question: "El significado de la frase 'Sus proyectos se estrellaron ante la realidad' es:",
+                    options: ["a) se extendieron", "b) se deshicieron", "c) tuvieron gran impacto"],
+                    correct: 1
+                },
+                {
+                    question: "La frase 'La duda fue el veneno de mi felicidad' significa que la duda logró:",
+                    options: ["a) matar la felicidad", "b) enfermar la felicidad", "c) acabar con la felicidad"],
+                    correct: 2
+                },
+                {
+                    question: "8 : 64 :: 13 : ?",
+                    options: ["a) 187", "b) 169", "c) 159"],
+                    correct: 0
+                },
+                {
+                    question: "Si A está después que B y C, y D está antes que C pero después que B, entonces el orden de las letras es:",
+                    options: ["a) D B C A", "b) B C D A", "c) B D C A"],
+                    correct: 2
+                },
+                {
+                    question: "Israel está menos poblado que Japón. Filipinas tiene mayor población que Japón. Inglaterra tiene menos población que Israel, pero supera a Cuba. Entonces:",
+                    options: ["a) Cuba está más poblada que Inglaterra", "b) Los habitantes en Israel son más escasos que en Cuba", "c) El número de habitantes en Japón es superior al de Cuba"],
+                    correct: 2
+                },
+                {
+                    question: "Si Mova está más lejos de Mote que Taci, y Dape está más cerca que Lirú, y Lirú está menos lejos que Taci, entonces:",
+                    options: ["a) Mova y Lirú están más cerca de Mote que Taci", "b) Mova es la más lejana a Mote", "c) Dape es la segunda más cercana a Mote"],
+                    correct: 1
+                },
+                {
+                    question: "Julio nació antes que Gloria y que Pablo; Miguel es menor que Silvia, nació después que Pablo, pero antes que Gloria; y Julio es menor que Silvia. ¿Quién ocupa el tercer lugar en orden de nacimiento?",
+                    options: ["a) Julio", "b) Gloria", "c) Miguel"],
+                    correct: 2
+                },
+                {
+                    question: "Carlos camina 5 cuadras al este, gira a la derecha y camina otro tramo igual, luego gira a la izquierda y camina otro poco. Después da una vuelta entera (360°). ¿En qué dirección va?",
+                    options: ["a) Norte", "b) Sur", "c) Este"],
+                    correct: 0
+                },
+                {
+                    question: "Hay 3 bolsas de colores: rosa, rojo y blanco, con maíz, sorgo y trigo. La bolsa de maíz no es rosa, el sorgo está en la bolsa blanca. Entonces:",
+                    options: ["a) el trigo está en la bolsa roja", "b) el maíz está en la bolsa roja", "c) la bolsa roja tiene sorgo"],
+                    correct: 0
+                },
+                {
+                    question: "Un pintor pinta 4 ventanas por hora desde las 8:00 a.m. A las 9:00 a.m., su compañero empieza pintando 5 por hora. ¿Cuántas horas llevará pintando el primero cuando su compañero iguale el número de ventanas?",
+                    options: ["a) 4", "b) 5", "c) 6"],
+                    correct: 1
+                },
+                {
+                    question: "En un restaurante, Gilberto pedía lo mismo que Joel. Rogelio ordenaría pastel solo si Joel comía enchiladas. Joaquín quería algo diferente de los otros 4. Claudio lo mismo que Rogelio. Se ordenaron 2 enchiladas, 2 hamburguesas y 1 pastel. Rogelio no comió pastel. ¿Quiénes comieron hamburguesas?",
+                    options: ["a) Joel y Gilberto", "b) Joaquín y Rogelio", "c) Claudio y Rogelio"],
+                    correct: 0
+                },
+                {
+                    question: "Raúl viaja a ciudades A, B y C. A está a 4 horas de su casa. A B tarda el doble que de ida y vuelta a C. C está a 1 hora menos que A. ¿Cuántas horas tarda ida y vuelta a B?",
+                    options: ["a) 12", "b) 18", "c) 24"],
+                    correct: 1
+                },
+                {
+                    question: "La calle Soledad es paralela a Luciémaga. Av. Estrella es perpendicular a calle Pastora. Pastora es paralela a Luciémaga. Soledad es perpendicular a Gaviota. Si Estrella va de norte a sur, ¿qué afirmación es FALSA?",
+                    options: ["a) La calle Gaviota es perpendicular a Pastora", "b) La calle Luciémaga y Soledad corren de este a oeste", "c) La avenida Estrella es paralela a la calle Soledad"],
+                    correct: 2
+                },
+                {
+                    question: "Un maestro de piano selecciona a 4 de 6 alumnos. Puede ir Alfredo o Tomás, pero no ambos, y debe ir uno. Rosaura, Tomás y Carlota son hermanos, solo irán dos de ellos. Si va Noemí, debe ir Arturo. Deben ir dos mujeres. O va Alfredo o va Rosaura. ¿Quiénes NO irán?",
+                    options: ["a) Arturo y Nohemí", "b) Tomás y Alfredo", "c) Alfredo y Carlota"],
+                    correct: 2
+                },
+                {
+                    question: "Complete la analogía: 7ZA14 : 16WC32 :: 25TE50 : ?",
+                    options: ["a) 36QG68", "b) 36RG68", "c) 34QG68"],
+                    correct: 0
+                },
+                {
+                    question: "Complete la serie: 4Z, 32U, 256P, ?",
+                    options: ["a) 2048L", "b) 2048LL", "c) 2408LL"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué palabra completa la relación? trimetre : bilateral :: lustro : ?",
+                    options: ["a) pentágono", "b) quinto", "c) quinteto"],
+                    correct: 1
+                },
+                {
+                    question: "123 : 6 :: 456 : ?",
+                    options: ["a) 8", "b) 10", "c) 12"],
+                    correct: 2
+                },
+                {
+                    question: "Si A = Z + D + F, B = A + R, D = J, F = K + E + B, R = L + O, entonces A + B = ?",
+                    options: ["a) Z + J + K + E + B + L + O", "b) L + O + Z + D + K + E + A + R", "c) Z + J + K + E + B + L + O + J + F"],
+                    correct: 0
+                },
+                {
+                    question: "Manolo y Manuel recogieron moras. En la primera mitad, Manolo tenía 2/3 más que Manuel. Al final, Manolo tenía 59 kg y Manuel 14 kg menos. ¿Qué afirmación es FALSA?",
+                    options: ["a) En la segunda mitad Manolo recolectó 24 kg", "b) Manuel tenía 21 kg al finalizar la primera mitad", "c) Manolo tenía 39 kg a la mitad de la jornada"],
+                    correct: 1
+                },
+                {
+                    question: "En una tienda, María quiere comprar una muñeca de juguete. ¿A qué zona debe irse según el diagrama?",
+                    options: ["a) Zona 2", "b) Zona 3", "c) Zona 4"],
+                    correct: 0
+                },
+                {
+                    question: "Lolo es un perro entrenado por Sebastián. Xito es un gato callejero. Samuel protege a gatos y perros sin hogar. ¿Qué afirmación es VERDADERA?",
+                    options: ["a) Samuel entrenó a Lolo", "b) Sebastián entrenó a Xito", "c) Samuel no protege a Lolo"],
+                    correct: 2
+                }
+            ];
+
+            // ÁREA 4: RAZONAMIENTO MATEMÁTICO (24 preguntas)
+            const razonamientoMatematico = [
+                {
+                    question: "El área de una puerta mide 4.32 m² y su altura es de 2.40 m. ¿Cuál es el ancho?",
+                    options: ["a) 1.80 m", "b) 1.92 m", "c) 1.94 m"],
+                    correct: 0
+                },
+                {
+                    question: "Paco cambió $37.00 por fichas de 50¢. ¿Cuántas fichas le dieron?",
+                    options: ["a) 63", "b) 74", "c) 83"],
+                    correct: 1
+                },
+                {
+                    question: "La suma de los CD's de Ana y Silvia es 28 y su diferencia es 8. ¿Cuántos CD's tiene cada una?",
+                    options: ["a) 11 y 17", "b) 10 y 18", "c) 19 y 9"],
+                    correct: 1
+                },
+                {
+                    question: "Un trabajador gana $40 por 8 horas. ¿Cuánto gana al mes si trabaja 20 días completos y 10 días medio tiempo?",
+                    options: ["a) $1000", "b) $1020", "c) $1080"],
+                    correct: 1
+                },
+                {
+                    question: "En el 3° 'B', la suma de mujeres y varones es 40 y su diferencia es 10. El grupo tiene:",
+                    options: ["a) 25 varones y 15 mujeres", "b) 15 varones y 25 mujeres", "c) 35 varones y 5 mujeres"],
+                    correct: 0
+                },
+                {
+                    question: "Un piso de 16 m² se cubrirá con losetas de 20 cm de lado. ¿Cuántas losetas se necesitan?",
+                    options: ["a) 400", "b) 600", "c) 800"],
+                    correct: 0
+                },
+                {
+                    question: "Un juego da por cada círculo 5 veces más puntos que el anterior. Si el primer círculo da 5 puntos y llegué a 125 puntos, ¿cuántos círculos avancé?",
+                    options: ["a) 2", "b) 3", "c) 4"],
+                    correct: 1
+                },
+                {
+                    question: "En un cajón hay triple de listones rojos que azules, y los azules son la mitad de los verdes. Si hay 40 azules, ¿cuántos listones hay en total?",
+                    options: ["a) 200", "b) 220", "c) 240"],
+                    correct: 2
+                },
+                {
+                    question: "Cinco alumnos se repartieron $720. Pedro recibió el doble de cada uno de los otros cuatro. ¿Cuánto recibió Pedro?",
+                    options: ["a) $240", "b) $360", "c) $240 (?)"],
+                    correct: 0
+                },
+                {
+                    question: "Raúl cumplirá 16 años dentro de 7 meses. ¿Cuántos meses le faltan para cumplir 18 años y medio?",
+                    options: ["a) 31", "b) 35", "c) 37"],
+                    correct: 1
+                },
+                {
+                    question: "Encuentra los números que faltan: 1, 4, 2, 5, 3, 6, __, __, 5, 8",
+                    options: ["a) 4, 7", "b) 5, 8", "c) 6, 9"],
+                    correct: 0
+                },
+                {
+                    question: "Encuentra los números que faltan: 0.2, 0.4, 0.8, 1.6, __, __",
+                    options: ["a) 1.8, 3.6", "b) 2.3, 4.8", "c) 3.2, 6.4"],
+                    correct: 2
+                },
+                {
+                    question: "Encuentra los números que faltan: 30, 24, 19, 15, 12, __, __",
+                    options: ["a) 10, 9", "b) 11, 8", "c) 8, 6"],
+                    correct: 0
+                },
+                {
+                    question: "Encuentra el número que falta: 7, 6, 9, 8, 11, 10, 13, __",
+                    options: ["a) 11", "b) 12", "c) 14"],
+                    correct: 1
+                },
+                {
+                    question: "Encuentra el número que falta: 80, 40, 75, 35, 65, 25, __, __",
+                    options: ["a) 45, 20", "b) 50, 35", "c) 70, 30"],
+                    correct: 1
+                },
+                {
+                    question: "Si un auto recorre 180 km en 3 horas, ¿cuánto recorrerá en 5 horas a la misma velocidad?",
+                    options: ["a) 240 km", "b) 300 km", "c) 360 km"],
+                    correct: 1
+                },
+                {
+                    question: "Un grupo de 5 carpinteros termina un mueble en 4 días. 10 carpinteros lo terminarán en:",
+                    options: ["a) 2 días", "b) 3 días", "c) 5 días"],
+                    correct: 0
+                },
+                {
+                    question: "Un tren tiene 12 vagones, cada vagón 6 compartimientos, cada compartimiento 6 lugares. ¿Cuántos pasajeros pueden ir sentados?",
+                    options: ["a) 346", "b) 432", "c) 752"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuál es el número que falta en la serie: 3, 10, 8, 15, 20, 18, __?",
+                    options: ["a) 13", "b) 18", "c) 20"],
+                    correct: 0
+                },
+                {
+                    question: "Lulú pagó una playera de $110 más 15% de IVA con tres billetes de $50. ¿Cuánto le dieron de cambio?",
+                    options: ["a) $14.50", "b) $23.50", "c) $34.50"],
+                    correct: 1
+                },
+                {
+                    question: "Se vende doble de TV de 21\" que de 27\", y cuatro veces más de 14\" que de 21\". Si se vendieron 50 TV de 27\", ¿cuántas de 14\" se vendieron?",
+                    options: ["a) 200", "b) 300", "c) 400"],
+                    correct: 2
+                },
+                {
+                    question: "Tres amigos tenían $300. Fernando recibió $55, Alejandro el triple de Fernando. ¿Cuánto recibió Daniel?",
+                    options: ["a) 70", "b) 75", "c) 80"],
+                    correct: 2
+                },
+                {
+                    question: "Dos pelotas costaron $48. Una costó el triple de la otra. ¿Cuánto costó cada una?",
+                    options: ["a) $16 y $32", "b) $18 y $30", "c) $12 y $36"],
+                    correct: 2
+                },
+                {
+                    question: "Gaby duplica su dinero, paga $70,000 y le quedan $90,000. ¿Cuánto tenía al inicio?",
+                    options: ["a) $80,000", "b) $135,000", "c) $160,000"],
+                    correct: 0
+                }
+            ];
+
+            // ÁREA 5: BIOLOGÍA (24 preguntas)
+            const biologia = [
+                {
+                    question: "El científico que dio nombre a la célula a través de sus cortes en corcho fue:",
+                    options: ["a) Theodore Schwann", "b) Robert Hooke", "c) Charles Darwin"],
+                    correct: 1
+                },
+                {
+                    question: "Considera que 'Toda célula proviene de otra preexistente':",
+                    options: ["a) Rudolf Virchow", "b) Louis Pasteur", "c) James Watson"],
+                    correct: 0
+                },
+                {
+                    question: "La glucosa y los carbohidratos son importantes porque:",
+                    options: ["a) Tienen sabor muy dulce", "b) La energía de sus enlaces proporciona gran parte de la energía necesaria para la vida", "c) Las pueden producir las plantas verdes"],
+                    correct: 1
+                },
+                {
+                    question: "La molécula universal altamente almacenadora de energía es:",
+                    options: ["a) AMP", "b) ADN", "c) ATP"],
+                    correct: 2
+                },
+                {
+                    question: "Los materiales básicos inorgánicos requeridos para la fotosíntesis son:",
+                    options: ["a) Agua y oxígeno", "b) Dióxido de carbono y agua", "c) Glucosa y oxígeno"],
+                    correct: 1
+                },
+                {
+                    question: "Las sustancias más importantes liberadas como productos del proceso fotosintético son:",
+                    options: ["a) Proteínas y grasas", "b) Glucosa y oxígeno", "c) Oxígeno y clorofila"],
+                    correct: 1
+                },
+                {
+                    question: "Las células heterótrofas tienen como característica esencial:",
+                    options: ["a) Transforman la energía química en luminosa", "b) Carecen de la facultad de transformar la energía luminosa en química", "c) Producen sus propias moléculas de ATP"],
+                    correct: 1
+                },
+                {
+                    question: "Para que la glucosa se descomponga completamente y libere toda su energía deben ocurrir los procesos de:",
+                    options: ["a) Respiración aeróbica y fotosíntesis", "b) Respiración anaerobia y respiración aerobia", "c) Fotosíntesis y fermentación"],
+                    correct: 1
+                },
+                {
+                    question: "La estructura que funciona como centro de control de todas las actividades celulares es:",
+                    options: ["a) El centrómero", "b) El núcleo", "c) El citoplasma"],
+                    correct: 1
+                },
+                {
+                    question: "La prueba más convincente de que la vida ha cambiado a través del tiempo son los:",
+                    options: ["a) Organismos", "b) Fósiles", "c) Esqueletos"],
+                    correct: 1
+                },
+                {
+                    question: "Lamarck postuló que el factor importante en la evolución era:",
+                    options: ["a) La mutación", "b) La herencia de los caracteres adquiridos", "c) La selección natural"],
+                    correct: 1
+                },
+                {
+                    question: "El mecanismo que propone Darwin para explicar la evolución se llama:",
+                    options: ["a) Supervivencia del más apto", "b) Selección natural", "c) Lucha por la existencia"],
+                    correct: 1
+                },
+                {
+                    question: "Entre las 'fuentes' que motivan la variación tenemos:",
+                    options: ["a) Mutaciones y recombinaciones", "b) Meiosis y poliploidía", "c) Mitosis y mutaciones"],
+                    correct: 0
+                },
+                {
+                    question: "La hipótesis de Oparin menciona que la atmósfera primitiva contenía:",
+                    options: ["a) CO2, metano, hidrógeno y agua", "b) Vapor de agua, metano, hidrógeno y amoníaco", "c) Carbono, metano, nitrógeno y vapor de agua"],
+                    correct: 1
+                },
+                {
+                    question: "El movimiento de sustancias alimenticias al interior de la célula se llama:",
+                    options: ["a) Transporte", "b) Difusión", "c) Ósmosis"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué proceso representa la ecuación: Glucosa + O2 → CO2 + H2O + Energía?",
+                    options: ["a) Fotosíntesis", "b) Respiración", "c) Oxigenación"],
+                    correct: 1
+                },
+                {
+                    question: "Cualquier relación en la que los organismos procuran su alimento dentro de un ecosistema se llama:",
+                    options: ["a) Cadena alimenticia", "b) Ciclo alimenticio", "c) Trama alimenticia"],
+                    correct: 0
+                },
+                {
+                    question: "Los organismos fundamentales que inician un ciclo alimenticio se llaman:",
+                    options: ["a) Consumidores", "b) Productores", "c) Destructores"],
+                    correct: 1
+                },
+                {
+                    question: "El 'insecto palo' que se parece a una rama seca para obtener alimento ilustra un ejemplo de:",
+                    options: ["a) Mutualismo", "b) Comensalismo", "c) Mimetismo"],
+                    correct: 2
+                },
+                {
+                    question: "Ciertas plantas que viven sobre otras para captar luz solar son un ejemplo de:",
+                    options: ["a) Parasitismo", "b) Comensalismo", "c) Mutualismo"],
+                    correct: 1
+                },
+                {
+                    question: "Un cerdo con gusanos Ascaris y piojos representa una relación de:",
+                    options: ["a) Ectoparásitos", "b) Endoparásitos", "c) Parasitismo"],
+                    correct: 2
+                },
+                {
+                    question: "Los orgánulos celulares que realizan la fotosíntesis son:",
+                    options: ["a) Centrosomas", "b) Vacuolas", "c) Cloroplastos"],
+                    correct: 2
+                },
+                {
+                    question: "Elija la secuencia correcta de la mitosis:",
+                    options: ["a) Interfase, profase, anafase, metafase", "b) Profase, anafase, metafase, telofase", "c) Profase, metafase, anafase, telofase"],
+                    correct: 2
+                },
+                {
+                    question: "El proceso mediante el cual la célula mantiene constante el número de cromosomas y forma gametos es:",
+                    options: ["a) Mitosis", "b) Meiosis", "c) Gemación"],
+                    correct: 1
+                }
+            ];
+
+            // ÁREA 6: FÍSICA (24 preguntas)
+            const fisica = [
+                {
+                    question: "¿Cuál de los siguientes objetos es un buen patrón para medir el largo de una cancha de baloncesto?",
+                    options: ["a) La cuarta del entrenador", "b) Una varilla metálica", "c) Los pasos de una persona"],
+                    correct: 1
+                },
+                {
+                    question: "Se define como la representación física de una magnitud utilizada como unidad:",
+                    options: ["a) Medir", "b) Patrón", "c) Magnitud"],
+                    correct: 1
+                },
+                {
+                    question: "De las siguientes magnitudes, ¿cuál es una magnitud fundamental del SI?",
+                    options: ["a) La presión", "b) La temperatura", "c) La energía"],
+                    correct: 1
+                },
+                {
+                    question: "Selecciona una unidad derivada:",
+                    options: ["a) Metro", "b) Kilogramo", "c) Joule"],
+                    correct: 2
+                },
+                {
+                    question: "Convertir 54 km/h a m/s:",
+                    options: ["a) 54000 m/s", "b) 5400 m/s", "c) 15 m/s"],
+                    correct: 2
+                },
+                {
+                    question: "Un camión recorrió 600 km en 5.5 horas. ¿Cuál fue su velocidad media?",
+                    options: ["a) 0.109 km/h", "b) 109 km/h", "c) 109000 m/s"],
+                    correct: 1
+                },
+                {
+                    question: "Un tigre que parte del reposo alcanza 30 m/s en 15 s. ¿Cuál fue su aceleración?",
+                    options: ["a) 2 m/s", "b) 2 m/s²", "c) 0.5 m/s²"],
+                    correct: 1
+                },
+                {
+                    question: "Se dejan caer en el vacío tres esferas de oro, madera y plastilina. ¿Cuál llegará primero al piso?",
+                    options: ["a) La de oro", "b) Las tres llegan juntas", "c) La de madera"],
+                    correct: 1
+                },
+                {
+                    question: "Una cantidad escalar queda definida por:",
+                    options: ["a) Su unidad", "b) Un número y una unidad", "c) Su dirección y sentido"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuál de las siguientes afirmaciones sobre la masa es correcta?",
+                    options: ["a) La masa es una cantidad vectorial", "b) Es la medida cuantitativa de la inercia de un objeto", "c) La masa es una fuerza"],
+                    correct: 1
+                },
+                {
+                    question: "Un cuerpo de masa m recibe una fuerza F y adquiere aceleración a. Si la masa se reduce a la mitad y recibe la misma fuerza, la aceleración:",
+                    options: ["a) Se reduce a la mitad", "b) Se duplica", "c) No cambia"],
+                    correct: 1
+                },
+                {
+                    question: "La fuerza:",
+                    options: ["a) Es una magnitud escalar", "b) Es una magnitud vectorial", "c) Es el resultado de la aplicación de energía"],
+                    correct: 1
+                },
+                {
+                    question: "Se tienen dos masas m1 y m2 separadas una distancia d. Si la distancia se reduce a la mitad, la fuerza de gravitación se:",
+                    options: ["a) Duplica", "b) Cuadriplica", "c) Reduce a la mitad"],
+                    correct: 1
+                },
+                {
+                    question: "El peso de un cuerpo en la Tierra es 60 N y en una estrella es 180 N con igual radio. La masa de la estrella es:",
+                    options: ["a) Igual a la de la Tierra", "b) El triple de la de la Tierra", "c) El doble de la de la Tierra"],
+                    correct: 1
+                },
+                {
+                    question: "Si un hombre de 85 kg sube a una altura de 10 m, el trabajo realizado fue de:",
+                    options: ["a) 850 J", "b) 8500 J", "c) 85 J"],
+                    correct: 1
+                },
+                {
+                    question: "Una fuerza de 40 N actúa a 60° con el desplazamiento de 4 m. El trabajo realizado es:",
+                    options: ["a) 0 J", "b) 160 J", "c) 80 J"],
+                    correct: 1
+                },
+                {
+                    question: "Un joule equivale a:",
+                    options: ["a) N·m", "b) N/m", "c) N·m²"],
+                    correct: 0
+                },
+                {
+                    question: "Si se convierten 60°C a grados Fahrenheit, se obtiene:",
+                    options: ["a) 140°F", "b) 165°F", "c) 333°F"],
+                    correct: 0
+                },
+                {
+                    question: "El enunciado 'A temperatura constante, el volumen de un gas ideal es inversamente proporcional a la presión' se refiere a la ley de:",
+                    options: ["a) Charles", "b) Boyle-Mariotte", "c) Gay-Lussac"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué nombre recibe la propagación del calor ocasionado por el movimiento de la sustancia caliente?",
+                    options: ["a) Conducción", "b) Convección", "c) Radiación"],
+                    correct: 1
+                },
+                {
+                    question: "Al arrojar una piedra en un estanque de agua:",
+                    options: ["a) Se propaga una partícula", "b) Se propaga una onda", "c) El agua no se mueve"],
+                    correct: 1
+                },
+                {
+                    question: "¿Quién estudió cuantitativamente la interacción entre cargas eléctricas en reposo?",
+                    options: ["a) Oersted", "b) Coulomb", "c) Faraday"],
+                    correct: 1
+                },
+                {
+                    question: "Por un conductor, en 10 s, pasa una carga de 25 C. La intensidad de corriente es:",
+                    options: ["a) 25 A", "b) 10 A", "c) 2.5 A"],
+                    correct: 2
+                },
+                {
+                    question: "¿Cuál es una de las características comunes entre líquidos y gases?",
+                    options: ["a) Tener color", "b) Poder fluir", "c) Tener volumen propio"],
+                    correct: 1
+                }
+            ];
+
+            // ÁREA 7: HISTORIA (24 preguntas)
+            const historia = [
+                {
+                    question: "Ordena cronológicamente los hechos del siglo XVI en México: 1) Caída de Tenochtitlán, 2) Establecimiento del virreinato, 3) Expedición de Juan de Grijalva, 4) Primer viaje de Colón, 5) Gobierno de la Primera Audiencia.",
+                    options: ["a) 4, 3, 1, 5, 2", "b) 3, 4, 1, 2, 5", "c) 4, 1, 3, 5, 2"],
+                    correct: 0
+                },
+                {
+                    question: "¿Qué características corresponden a los pueblos de Mesoamérica?",
+                    options: ["a) Construcción de pirámides, uso del cacao, cultivo del maíz", "b) Uso del arado, exploración de mares, animales de carga", "c) Trigo como base, escritura alfabética, uso del cero"],
+                    correct: 0
+                },
+                {
+                    question: "América es a Colón, lo que México es a:",
+                    options: ["a) Hernán Cortés", "b) Cuauhtémoc", "c) Moctezuma"],
+                    correct: 0
+                },
+                {
+                    question: "La encomienda es al indígena, lo que la esclavitud es al:",
+                    options: ["a) Criollo", "b) Negro", "c) Mestizo"],
+                    correct: 1
+                },
+                {
+                    question: "Ocuparon la posición de privilegio durante toda la Colonia:",
+                    options: ["a) Criollos", "b) Peninsulares", "c) Mestizos"],
+                    correct: 1
+                },
+                {
+                    question: "Fue el grupo más castigado por el gobierno colonial:",
+                    options: ["a) Negros", "b) Indígenas", "c) Mestizos"],
+                    correct: 1
+                },
+                {
+                    question: "¿Quién fue el primer presidente de los Estados Unidos Mexicanos?",
+                    options: ["a) Agustín de Iturbide", "b) Guadalupe Victoria", "c) Vicente Guerrero"],
+                    correct: 1
+                },
+                {
+                    question: "¿Quién fue el primer Emperador mexicano?",
+                    options: ["a) Nicolás Bravo", "b) Agustín de Iturbide", "c) Maximiliano"],
+                    correct: 1
+                },
+                {
+                    question: "El reclamo de un pastelero fue la causa de:",
+                    options: ["a) La guerra contra Estados Unidos", "b) La primera intervención francesa", "c) La segunda intervención francesa"],
+                    correct: 1
+                },
+                {
+                    question: "Valentín Gómez Farías es a la primera reforma, lo que Benito Juárez es a la:",
+                    options: ["a) Reforma liberal", "b) Guerra de Reforma", "c) Intervención francesa"],
+                    correct: 0
+                },
+                {
+                    question: "La Constitución de 1824 es al federalismo, lo que las Bases Orgánicas son al:",
+                    options: ["a) Centralismo", "b) Liberalismo", "c) Conservadurismo"],
+                    correct: 0
+                },
+                {
+                    question: "Ley del 25 de junio de 1856 para desamortizar los bienes del clero:",
+                    options: ["a) Ley Juárez", "b) Ley Lerdo", "c) Ley Iglesias"],
+                    correct: 1
+                },
+                {
+                    question: "Cuando Juárez regresó a la capital en 1861, una de sus medidas fue:",
+                    options: ["a) Dictar las Leyes de Reforma", "b) Suspender el pago de la deuda exterior", "c) Declarar la guerra a Estados Unidos"],
+                    correct: 1
+                },
+                {
+                    question: "Porfirio Díaz llegó al poder en 1876 mediante el Plan de:",
+                    options: ["a) Tuxtepec", "b) Agua Prieta", "c) San Luis"],
+                    correct: 0
+                },
+                {
+                    question: "La filosofía política que sustentó el gobierno de Porfirio Díaz fue el:",
+                    options: ["a) Romanticismo", "b) Positivismo", "c) Idealismo"],
+                    correct: 1
+                },
+                {
+                    question: "Grupo político que ejerció gran influencia en la política porfirista:",
+                    options: ["a) Magonistas", "b) Científicos", "c) Juaristas"],
+                    correct: 1
+                },
+                {
+                    question: "La principal demanda del Plan de Ayala promulgada por Zapata en 1911 fue:",
+                    options: ["a) Fijar 8 horas de trabajo", "b) Restituir la tierra a los pueblos", "c) Crear reservas nacionales"],
+                    correct: 1
+                },
+                {
+                    question: "El revolucionario que inspiró el Plan de Ayala fue:",
+                    options: ["a) Venustiano Carranza", "b) Francisco I. Madero", "c) Emiliano Zapata"],
+                    correct: 1
+                },
+                {
+                    question: "El grupo sonorense estuvo integrado por:",
+                    options: ["a) Abelardo Rodríguez, Venustiano Carranza y José Vasconcelos", "b) Adolfo de la Huerta, Álvaro Obregón y Plutarco Elías Calles", "c) Lázaro Cárdenas, Emilio Portes Gil y Pascual Ortiz Rubio"],
+                    correct: 1
+                },
+                {
+                    question: "El partido político fundado en 1929 por Plutarco Elías Calles fue el:",
+                    options: ["a) Partido Nacional Revolucionario (PNR)", "b) Partido de la Revolución Mexicana (PRM)", "c) Partido Revolucionario Institucional (PRI)"],
+                    correct: 0
+                },
+                {
+                    question: "Conflicto que Plutarco Elías Calles enfrentó durante su gobierno:",
+                    options: ["a) La rebelión de Adolfo de la Huerta", "b) La guerra cristera", "c) La invasión estadounidense"],
+                    correct: 1
+                },
+                {
+                    question: "La etapa económica llamada Desarrollo Estabilizador comprendió los gobiernos de:",
+                    options: ["a) Lázaro Cárdenas y Manuel Ávila Camacho", "b) Adolfo Ruiz Cortines, Adolfo López Mateos y Gustavo Díaz Ordaz", "c) Luis Echeverría y José López Portillo"],
+                    correct: 1
+                },
+                {
+                    question: "El levantamiento zapatista en Chiapas sucedió durante el gobierno de:",
+                    options: ["a) Miguel de la Madrid Hurtado", "b) Carlos Salinas de Gortari", "c) Ernesto Zedillo"],
+                    correct: 1
+                },
+                {
+                    question: "Un hecho ocurrido en el gobierno de Ernesto Zedillo es:",
+                    options: ["a) La nacionalización de la banca", "b) El rescate bancario a través del FOBAPROA", "c) La expropiación petrolera"],
+                    correct: 1
+                }
+            ];
+
+            // ÁREA 8: LENGUAJE ESCRITO (24 preguntas)
+            const lenguajeEscrito = [
+                {
+                    question: "Tal ____ oportuna tu compra, pero si no ____ adquirido no podrás cambiarlo por otra ____.",
+                    options: ["a) vez, ves, vez", "b) vez, vez, ves", "c) ves, vez, vez"],
+                    correct: 0
+                },
+                {
+                    question: "Los vendedores de ____ venden los libros ____ precio, incluso ____ del costo.",
+                    options: ["a) abajo, a bajo, abajo", "b) a bajo, a bajo, a bajo", "c) abajo, a bajo, a bajo"],
+                    correct: 0
+                },
+                {
+                    question: "Realmente es un ____ que tengas ese ____ hacia el director, pues tu actitud puede ir en ____ de tu tranquilidad.",
+                    options: ["a) perjuicio, prejuicio, perjuicio", "b) prejuicio, perjuicio, prejuicio", "c) prejuicio, perjuicio, perjuicio"],
+                    correct: 0
+                },
+                {
+                    question: "No resultó difícil ____ al ladrón, pues entre todos le tendieron la trampa que lo pudo ____; con esto lograron ____ que unidos tendrán un barrio seguro.",
+                    options: ["a) aprender, aprehender, aprender", "b) aprehender, aprehender, aprender", "c) aprehender, aprender, aprehender"],
+                    correct: 1
+                },
+                {
+                    question: "Gracias al ____ del Presidente, el ____ Municipal pudo resolver el problema, por lo que el ____ de Industria le otorgó reconocimiento.",
+                    options: ["a) consejo, Concejo, consejo", "b) Concejo, consejo, Concejo", "c) consejo, Concejo, Concejo"],
+                    correct: 0
+                },
+                {
+                    question: "Ordena las palabras: 'a muy altas temperaturas / el sol es un astro / se llevan a cabo / reacciones nucleares / en el interior del cual'",
+                    options: ["a) 2, 5, 3, 4, 1", "b) 2, 5, 4, 3, 1", "c) 3, 4, 1, 5, 2"],
+                    correct: 1
+                },
+                {
+                    question: "Identifica la oración expresada correctamente:",
+                    options: ["a) Así es de que no vuelvas a molestarla", "b) Faltan diez minutos a las 8:00 de la noche", "c) Te lo digo de deveras"],
+                    correct: 1
+                },
+                {
+                    question: "Identifica la oración expresada correctamente:",
+                    options: ["a) Los precios de las acciones llegaron a niveles estratosféricos", "b) Próximamente la empresa celebrará su doceavo aniversario", "c) Conserva el ticket para hacer cualquier reclamación"],
+                    correct: 0
+                },
+                {
+                    question: "Identifica la oración expresada correctamente:",
+                    options: ["a) Cuando transcurran cinco años", "b) Lo dijimos muy claro", "c) Tratar de atender a sus necesidades"],
+                    correct: 1
+                },
+                {
+                    question: "Identifica la oración expresada correctamente:",
+                    options: ["a) Rosario ofreció una fiesta a Carolina en su casa", "b) La tienda que buscas está al pasar el semáforo", "c) A Diana se le olvidó la bolsa y Lola se la llevó a su casa"],
+                    correct: 1
+                },
+                {
+                    question: "Identifica la oración expresada correctamente:",
+                    options: ["a) Te voy a desvelar un secreto", "b) El día del debut, recibió muchos ramos de flores", "c) No me gusta ir a la capital por esa carretera porque circulan demasiados trailers"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuál de las siguientes NO forma una oración?",
+                    options: ["a) Tanto el residente como los albañiles, todos ellos trabajadores de esa obra", "b) Tenía gran talento y gracia", "c) Por la disciplina se conoce a los esforzados"],
+                    correct: 0
+                },
+                {
+                    question: "Identifica la oración expresada incorrectamente:",
+                    options: ["a) Sofía solía escribir unas cartas larguísimas", "b) Ese día amaneció haciendo un frío atroz", "c) Silvestre considera que la prueba estuvo muy durísima"],
+                    correct: 2
+                },
+                {
+                    question: "Identifica la oración expresada incorrectamente:",
+                    options: ["a) La contaminación se debe a la mala calidad de los combustibles", "b) El país fabrica autopartes de buena calidad", "c) El recién nacido nació con tres semanas de anticipación"],
+                    correct: 2
+                },
+                {
+                    question: "Identifica las dos oraciones expresadas incorrectamente: 1) Diana canceló su tarjeta rompiéndola, 2) Encontrándose cansado, se quedó pensando, 3) Tú estás hablando y Lola está escribiendo, 4) Ricardo llegó temprano estacionando su auto, 5) Salió dando un portazo.",
+                    options: ["a) 1 y 4", "b) 2 y 4", "c) 3 y 5"],
+                    correct: 0
+                },
+                {
+                    question: "Identifica las dos oraciones expresadas incorrectamente: 1) Vimos un coche ardiendo, 2) El conductor guio bruscamente, volcando el camión, 3) El agua estaba hirviendo, 4) Un avión se estrelló pereciendo 223 personas, 5) ¡Ustedes trabajando!",
+                    options: ["a) 1 y 3", "b) 2 y 4", "c) 3 y 5"],
+                    correct: 1
+                },
+                {
+                    question: "Identifica la oración expresada incorrectamente:",
+                    options: ["a) Nada los hacia diferentes de los demas: eran unos estudiantes cualquiera", "b) Toma las llaves y llevaselas a Florencia", "c) El Rector asistio a la ceremonia acompañado por el Vicerrector"],
+                    correct: 0
+                },
+                {
+                    question: "Identifica la oración expresada incorrectamente:",
+                    options: ["a) Tráeme dos kilos de manzanas del mercado", "b) Cuando vayas al mercado cómpreme dos kilos de manzanas", "c) Marcelo tomó el libro y se los entregó a sus hijos"],
+                    correct: 2
+                },
+                {
+                    question: "Identifica las tres oraciones expresadas correctamente: 1) Terminó su examen saliendo a jugar luego, 2) Saludaba a sus amigos siempre sonriendo, 3) Cuando llegué, María ya estaba sirviendo la comida, 4) No podré asistir a la fiesta estando enferma, 5) Caminó de prisa pensando en llegar primero.",
+                    options: ["a) 1, 3, 5", "b) 2, 3, 5", "c) 2, 4, 5"],
+                    correct: 1
+                },
+                {
+                    question: "Identifica las dos oraciones expresadas incorrectamente: 1) El pobre huérfano suplicaba le dieran una hogaza de pan, 2) Temblando de miedo llegó a la casa, 3) El sueldo de los funcionarios se obtiene del erario público, 4) En un lapso de tres semanas le llegará la autorización, 5) Pásame la baraja, es mi turno mezclar los naipes.",
+                    options: ["a) 1 y 2", "b) 3 y 4", "c) 4 y 5"],
+                    correct: 2
+                },
+                {
+                    question: "Identifica las tres oraciones expresadas incorrectamente: 1) Antonio estaba nadando con sus hermanos, 2) El presidente caminaba pasando revista a las tropas, 3) El coche se volcó rodándose por el barranco, 4) El niño es feliz jugando, 5) Los alumnos entraron al salón, sentándose luego.",
+                    options: ["a) 1, 2, 4", "b) 2, 3, 5", "c) 3, 4, 5"],
+                    correct: 1
+                },
+                {
+                    question: "La palabra 'deveras' en 'Te lo digo de deveras' es incorrecta. La forma correcta es:",
+                    options: ["a) deveras", "b) de veras", "c) deveráz"],
+                    correct: 1
+                },
+                {
+                    question: "¿Cuál oración tiene error de concordancia?",
+                    options: ["a) Hubieron muchas personas", "b) Había muchas personas", "c) Hay muchas personas"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cuál oración tiene un gerundio incorrecto?",
+                    options: ["a) Salió corriendo", "b) Se lastimó jugando", "c) Salió de la habitación dando un portazo"],
+                    correct: 2
+                }
+            ];
+
+            // ÁREA 9: LITERATURA (24 preguntas)
+            const literatura = [
+                {
+                    question: "Una característica del texto es:",
+                    options: ["a) la veracidad", "b) la coherencia", "c) la sencillez"],
+                    correct: 1
+                },
+                {
+                    question: "Cuando la comunicación se da en sentido estricto su categoría es:",
+                    options: ["a) connotativa", "b) denotativa", "c) estética"],
+                    correct: 1
+                },
+                {
+                    question: "Tipo de texto cuya finalidad es informar sobre algún suceso en particular:",
+                    options: ["a) literario", "b) narrativo", "c) periodístico"],
+                    correct: 2
+                },
+                {
+                    question: "Es el género periodístico por excelencia:",
+                    options: ["a) el reportaje", "b) la noticia", "c) la crónica"],
+                    correct: 1
+                },
+                {
+                    question: "Párrafo donde aparecen los datos más relevantes en una noticia:",
+                    options: ["a) encabezado", "b) lead", "c) cuerpo"],
+                    correct: 1
+                },
+                {
+                    question: "En el texto dramático, el intercambio directo de parlamentos entre dos o más personajes se llama:",
+                    options: ["a) monólogo", "b) diálogo", "c) soliloquio"],
+                    correct: 1
+                },
+                {
+                    question: "Subgénero literario donde el personaje principal termina mal:",
+                    options: ["a) novela", "b) comedia", "c) tragedia"],
+                    correct: 2
+                },
+                {
+                    question: "Elemento que da musicalidad a un poema:",
+                    options: ["a) metro", "b) rima", "c) ritmo"],
+                    correct: 2
+                },
+                {
+                    question: "Es el autor de 'La Celestina':",
+                    options: ["a) Francisco Fernández de Lizardi", "b) Fernando de Rojas", "c) Gustavo Adolfo Bécquer"],
+                    correct: 1
+                },
+                {
+                    question: "Creador del modernismo:",
+                    options: ["a) Manuel Gutiérrez Nájera", "b) José Martí", "c) Rubén Darío"],
+                    correct: 2
+                },
+                {
+                    question: "Plantea un solo problema y contiene un final sorpresivo:",
+                    options: ["a) Cuento", "b) Novela", "c) Epopeya"],
+                    correct: 0
+                },
+                {
+                    question: "Las hazañas heroicas y el nacionalismo exaltado pertenecen al género:",
+                    options: ["a) Lírico", "b) Épico", "c) Dramático"],
+                    correct: 1
+                },
+                {
+                    question: "Obra representativa de la literatura griega:",
+                    options: ["a) La Eneida", "b) La Ilíada", "c) El Cantar del Mío Cid"],
+                    correct: 1
+                },
+                {
+                    question: "Autor de 'El Ingenioso Hidalgo Don Quijote de la Mancha':",
+                    options: ["a) Lope de Vega", "b) Miguel de Cervantes Saavedra", "c) Francisco de Quevedo"],
+                    correct: 1
+                },
+                {
+                    question: "Corriente literaria caracterizada por el exceso en la ornamentación:",
+                    options: ["a) Renacimiento", "b) Barroco", "c) Neoclasicismo"],
+                    correct: 1
+                },
+                {
+                    question: "Autora de 'Los Empeños de una Casa' y 'Hombres Necios':",
+                    options: ["a) Sor Juana Inés de la Cruz", "b) Gabriela Mistral", "c) Alfonsina Storni"],
+                    correct: 0
+                },
+                {
+                    question: "Corriente literaria que tuvo gran influencia científica y de la razón:",
+                    options: ["a) Romanticismo", "b) Neoclasicismo", "c) Realismo"],
+                    correct: 1
+                },
+                {
+                    question: "Obra representativa del Romanticismo:",
+                    options: ["a) Los Miserables de Víctor Hugo", "b) Madame Bovary de Flaubert", "c) La Celestina de Rojas"],
+                    correct: 0
+                },
+                {
+                    question: "Corriente literaria que se complace en retratar la realidad de forma cruda:",
+                    options: ["a) Romanticismo", "b) Realismo", "c) Modernismo"],
+                    correct: 1
+                },
+                {
+                    question: "Obra de Juan Rulfo:",
+                    options: ["a) Rayuela", "b) Pedro Páramo", "c) Cien Años de Soledad"],
+                    correct: 1
+                },
+                {
+                    question: "Autor de 'El Aleph':",
+                    options: ["a) Julio Cortázar", "b) Jorge Luis Borges", "c) Mario Vargas Llosa"],
+                    correct: 1
+                },
+                {
+                    question: "Consiste en condensar el contenido de un texto con nuestras propias palabras:",
+                    options: ["a) La paráfrasis", "b) El resumen", "c) La cita textual"],
+                    correct: 1
+                },
+                {
+                    question: "Consiste en transcribir lo dicho por otra persona sin cambiar nada:",
+                    options: ["a) La paráfrasis", "b) El resumen", "c) La cita textual"],
+                    correct: 2
+                },
+                {
+                    question: "En una ficha bibliográfica, el nombre del autor se escribe comenzando por:",
+                    options: ["a) Nombre de pila", "b) Apellido", "c) Segundo nombre"],
+                    correct: 1
+                }
+            ];
+
+            // ÁREA 10: MATEMÁTICAS (24 preguntas)
+            const matematicas = [
+                {
+                    question: "¿Cuál de las siguientes expresiones es un número racional?",
+                    options: ["a) √3", "b) √5", "c) √9"],
+                    correct: 2
+                },
+                {
+                    question: "¿Cuál de las siguientes expresiones es un número irracional?",
+                    options: ["a) 0.5", "b) √5", "c) -1/2"],
+                    correct: 1
+                },
+                {
+                    question: "Simplificando la expresión 15 - 7(2 - 11) se obtiene:",
+                    options: ["a) 68", "b) 78", "c) -48"],
+                    correct: 1
+                },
+                {
+                    question: "Al simplificar la expresión 20(-4 - 1) - 13(-8 + 2) se obtiene:",
+                    options: ["a) 22", "b) -22", "c) -12"],
+                    correct: 1
+                },
+                {
+                    question: "¿El resultado de simplificar la expresión 3 - 2[3(-1) + (-4)] es:",
+                    options: ["a) -17", "b) 11", "c) 17"],
+                    correct: 2
+                },
+                {
+                    question: "Si a es un número donde a < 0 entonces:",
+                    options: ["a) 1/a > 0", "b) 1/a < 0", "c) 1/a = 0"],
+                    correct: 1
+                },
+                {
+                    question: "El inverso de -10 es:",
+                    options: ["a) 1/10", "b) -1/10", "c) 10"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué número es mayor que -50?",
+                    options: ["a) -60", "b) -40", "c) -70"],
+                    correct: 1
+                },
+                {
+                    question: "La expresión de desigualdad correcta es:",
+                    options: ["a) -2/3 < -4/5", "b) -2/9 > -1/6", "c) -1/4 < -1/2"],
+                    correct: 1
+                },
+                {
+                    question: "Encuentra el m.c.m. de 15, 30 y 60:",
+                    options: ["a) 30", "b) 60", "c) 120"],
+                    correct: 1
+                },
+                {
+                    question: "Encuentra el M.C.D. de 14, 28, 30 y 120:",
+                    options: ["a) 2", "b) 4", "c) 6"],
+                    correct: 0
+                },
+                {
+                    question: "El resultado de la operación (1/2 + 3/4 - 1/3) es:",
+                    options: ["a) 11/12", "b) 13/12", "c) 5/6"],
+                    correct: 0
+                },
+                {
+                    question: "El resultado de (2/3)^4 es:",
+                    options: ["a) 8/12", "b) 16/81", "c) 8/81"],
+                    correct: 1
+                },
+                {
+                    question: "La raíz cúbica de 27 es:",
+                    options: ["a) 3", "b) 9", "c) 6"],
+                    correct: 0
+                },
+                {
+                    question: "La proporción equivalente a 72:18 es:",
+                    options: ["a) 64:16", "b) 65:13", "c) 30:10"],
+                    correct: 0
+                },
+                {
+                    question: "Don Paco compró un motor en $10,483.70 con 18% de descuento. ¿Cuál era el precio original?",
+                    options: ["a) $12,366.66", "b) $12,785.00", "c) $13,660.00"],
+                    correct: 1
+                },
+                {
+                    question: "En una escuela hay 960 alumnos, 336 son hombres. ¿Cuál es el porcentaje de mujeres?",
+                    options: ["a) 35%", "b) 65%", "c) 75%"],
+                    correct: 1
+                },
+                {
+                    question: "Al simplificar -[x+{-x+y}-[-x+(y-z)-(-x+y)]-y] se obtiene:",
+                    options: ["a) 2y-z", "b) -2x-z", "c) 2x+z"],
+                    correct: 0
+                },
+                {
+                    question: "Al simplificar 6a - {2b + [3 - (a + b) + (5a - 2)]} se obtiene:",
+                    options: ["a) 2a - b - 1", "b) 2a + b + 1", "c) 2b - a - 1"],
+                    correct: 0
+                },
+                {
+                    question: "¿Cuál es el valor numérico de a - 2(3b + c) cuando a = 3, b = -1 y c = -4?",
+                    options: ["a) -17", "b) 11", "c) 17"],
+                    correct: 2
+                },
+                {
+                    question: "El resultado de (x + 4)² es:",
+                    options: ["a) x² + 8x + 16", "b) x² + 16", "c) x² + 4x + 16"],
+                    correct: 0
+                },
+                {
+                    question: "El equivalente a (3x - 2y)² es:",
+                    options: ["a) 9x² + 6x - 4y²", "b) 9x² - 4y²", "c) 9x² - 12xy + 4y²"],
+                    correct: 2
+                },
+                {
+                    question: "Al resolver (x - 3)(x + 4) se obtiene:",
+                    options: ["a) x² + x - 12", "b) x² - x + 12", "c) x² + 7x - 1"],
+                    correct: 0
+                },
+                {
+                    question: "Al factorizar x² + x - 30 se obtiene:",
+                    options: ["a) (x - 6)(x + 5)", "b) (x + 6)(x - 5)", "c) (x + 15)(x - 2)"],
+                    correct: 1
+                }
+            ];
+
+            // ÁREA 11: QUÍMICA (24 preguntas)
+            const quimica = [
+                {
+                    question: "La Química estudia:",
+                    options: ["a) Los movimientos de los cuerpos", "b) Los cambios internos de la materia", "c) Los seres vivos y sus relaciones"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué es la materia?",
+                    options: ["a) Cualquier sustancia que contenga energía", "b) Todo lo que nos rodea y ocupa un lugar en el espacio", "c) Cualquier sustancia fluida"],
+                    correct: 1
+                },
+                {
+                    question: "Si observamos un diamante, sus propiedades físicas son, por ejemplo:",
+                    options: ["a) Su estructura molecular", "b) Su dureza y tenacidad", "c) Sus reacciones típicas"],
+                    correct: 1
+                },
+                {
+                    question: "El agua puede cambiar de estado de agregación. ¿De qué dependen estos cambios?",
+                    options: ["a) Del volumen y la temperatura", "b) De la temperatura y la presión", "c) De la masa y el volumen"],
+                    correct: 1
+                },
+                {
+                    question: "Existen dos tipos de sustancias según su composición:",
+                    options: ["a) Sólidas y fluidos", "b) Puras y mezclas", "c) Homogéneas y heterogéneas"],
+                    correct: 1
+                },
+                {
+                    question: "Una mezcla es:",
+                    options: ["a) La unión de dos sustancias sin combinarse químicamente", "b) La combinación química de dos o más sustancias", "c) La dilución de una sustancia en otra"],
+                    correct: 0
+                },
+                {
+                    question: "El aire es una mezcla homogénea porque:",
+                    options: ["a) Los gases que lo componen están en igual proporción", "b) No podemos distinguir un gas componente de otro por separado", "c) Lo único que lo compone es el oxígeno"],
+                    correct: 1
+                },
+                {
+                    question: "Una solución es una mezcla homogénea formada por soluto y solvente, por ejemplo:",
+                    options: ["a) Agua y aceite", "b) Sal y agua en un vaso", "c) Arena y agua"],
+                    correct: 1
+                },
+                {
+                    question: "¿Qué es un elemento?",
+                    options: ["a) La menor cantidad de materia sólida", "b) Una forma de materia pura que no puede descomponerse más", "c) La unión de dos o más sustancias"],
+                    correct: 1
+                },
+                {
+                    question: "Quemar un carrito de madera es un fenómeno químico porque:",
+                    options: ["a) La madera pasa del estado sólido al gaseoso", "b) La madera se transforma en dióxido de carbono y vapor de agua", "c) La madera no cambia, solo libera energía"],
+                    correct: 1
+                },
+                {
+                    question: "Cuando un trozo de oro se calienta y se transforma en oro líquido ocurre una:",
+                    options: ["a) Fusión", "b) Evaporación", "c) Sublimación"],
+                    correct: 0
+                },
+                {
+                    question: "La energía es:",
+                    options: ["a) La fuerza motriz de un cuerpo", "b) La capacidad de la materia para efectuar trabajo", "c) El trabajo realizado por unidad de tiempo"],
+                    correct: 1
+                },
+                {
+                    question: "La combustión es una reacción que libera calor y luz, por esto es:",
+                    options: ["a) Endotérmica", "b) Exotérmica", "c) Isotérmica"],
+                    correct: 1
+                },
+                {
+                    question: "La Ley de la Conservación de la masa dice:",
+                    options: ["a) La masa cambia en una reacción pero la energía es la misma", "b) La materia no se crea ni se destruye, sólo se transforma", "c) Las sustancias se transforman en otras más simples"],
+                    correct: 1
+                },
+                {
+                    question: "El K⁺ es un átomo de potasio al que se le ha quitado un electrón, quedando cargado positivamente. Se trata de un:",
+                    options: ["a) Catión", "b) Anión", "c) Isótopo"],
+                    correct: 0
+                },
+                {
+                    question: "Las filas o renglones de la tabla periódica se llaman:",
+                    options: ["a) Familias", "b) Periodos", "c) Grupos"],
+                    correct: 1
+                },
+                {
+                    question: "Las columnas en la tabla periódica se llaman:",
+                    options: ["a) Familias o grupos", "b) Periodos", "c) Valencias"],
+                    correct: 0
+                },
+                {
+                    question: "Los llamados gases nobles o inertes se encuentran en la columna:",
+                    options: ["a) Primera", "b) Última", "c) Cuarta"],
+                    correct: 1
+                },
+                {
+                    question: "Símbolo químico del Carbono:",
+                    options: ["a) Ca", "b) C", "c) Co"],
+                    correct: 1
+                },
+                {
+                    question: "El compuesto HCl se llama:",
+                    options: ["a) Ácido clórico", "b) Ácido clorhídrico", "c) Ácido hipocloroso"],
+                    correct: 1
+                },
+                {
+                    question: "El compuesto NaNO₃ se llama:",
+                    options: ["a) Nitrito de sodio", "b) Nitrato de sodio", "c) Nitruro de sodio"],
+                    correct: 1
+                },
+                {
+                    question: "La fórmula química del dióxido de carbono es:",
+                    options: ["a) Co", "b) CO₂", "c) C₂O₃"],
+                    correct: 1
+                },
+                {
+                    question: "La fórmula del ácido nítrico es:",
+                    options: ["a) HNO₃", "b) HNO₂", "c) HNO"],
+                    correct: 0
+                },
+                {
+                    question: "Un mol de un gas en condiciones normales ocupa un volumen de:",
+                    options: ["a) 1 L", "b) 22.4 L", "c) 10 L"],
+                    correct: 1
+                }
+            ];
+
+            // Mapa de áreas a bancos de preguntas
+            const questionBank = {
+                1: comprensionLectora,
+                2: estructuraLengua,
+                3: razonamientoAnalitico,
+                4: razonamientoMatematico,
+                5: biologia,
+                6: fisica,
+                7: historia,
+                8: lenguajeEscrito,
+                9: literatura,
+                10: matematicas,
+                11: quimica
+            };
+
+            const areaNames = {
+                1: 'Comprensión Lectora',
+                2: 'Estructura de la Lengua',
+                3: 'Razonamiento Analítico',
+                4: 'Razonamiento Matemático',
+                5: 'Biología',
+                6: 'Física',
+                7: 'Historia',
+                8: 'Lenguaje Escrito',
+                9: 'Literatura',
+                10: 'Matemáticas',
+                11: 'Química'
+            };
+
+            // Funciones del temporizador
+            function updateTimerDisplay() {
+                const hours = Math.floor(timeLeft / 3600);
+                const minutes = Math.floor((timeLeft % 3600) / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+
+            function startTimer() {
+                if (timerInterval) clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        alert('¡Tiempo terminado! El examen se finalizará automáticamente.');
+                        finishExam();
+                    } else {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    }
+                }, 1000);
+            }
+
+            // Funciones del examen
+            function loadArea(areaNumber) {
+                if (!questionBank[areaNumber] || questionBank[areaNumber].length === 0) {
+                    alert('Esta área no tiene preguntas disponibles.');
+                    return;
+                }
+                
+                currentArea = areaNumber;
+                examData = [...questionBank[areaNumber]]; // Copia del banco de preguntas
+                currentQuestionIndex = 0;
+                userAnswers = new Array(examData.length).fill(null);
+                timeLeft = 5400; // Reset timer to 90 minutes
+                updateTimerDisplay();
+                
+                totalQuestionsSpan.textContent = examData.length;
+                totalQuestions2Span.textContent = examData.length;
+                
+                examTitle.textContent = `Examen: ${areaNames[areaNumber]}`;
+                
+                loadQuestion();
+                updateAnsweredCount();
+                startTimer();
+            }
+
+            function loadQuestion() {
+                if (!examData.length) return;
+                
+                const question = examData[currentQuestionIndex];
+                questionText.textContent = `Pregunta ${currentQuestionIndex + 1} de ${examData.length}: ${question.question}`;
+                
+                // Generar opciones
+                let optionsHtml = '';
+                question.options.forEach((option, index) => {
+                    const isChecked = userAnswers[currentQuestionIndex] === index;
+                    optionsHtml += `
+                        <div class="option-item p-3 border rounded-lg hover:bg-gray-50">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="question-option" value="${index}" ${isChecked ? 'checked' : ''} class="w-5 h-5 text-blue-600">
+                                <span class="text-gray-700">${option}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+                optionsContainer.innerHTML = optionsHtml;
+                
+                // Agregar event listeners a los radio buttons
+                document.querySelectorAll('input[name="question-option"]').forEach(radio => {
+                    radio.addEventListener('change', function(e) {
+                        userAnswers[currentQuestionIndex] = parseInt(e.target.value);
+                        updateAnsweredCount();
+                    });
+                });
+                
+                // Actualizar estado de botones de navegación
+                updateNavButtons();
+            }
+
+            function updateNavButtons() {
+                prevBtn.disabled = currentQuestionIndex === 0;
+                nextBtn.disabled = currentQuestionIndex === examData.length - 1;
+            }
+
+            function updateAnsweredCount() {
+                const answered = userAnswers.filter(a => a !== null).length;
+                answeredCount.textContent = answered;
+                
+                // Calcular respuestas correctas
+                let correct = 0;
+                userAnswers.forEach((answer, index) => {
+                    if (answer !== null && answer === examData[index].correct) {
+                        correct++;
+                    }
+                });
+                correctCount.textContent = correct;
+            }
+
+            function finishExam() {
+                if (timerInterval) clearInterval(timerInterval);
+                
+                // Calcular puntuación final
+                let correctAnswers = 0;
+                userAnswers.forEach((answer, index) => {
+                    if (answer !== null && examData[index] && answer === examData[index].correct) {
+                        correctAnswers++;
+                    }
+                });
+                
+                const totalQuestions = examData.length;
+                const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+                
+                scoreDisplay.innerHTML = `
+                    <p class="text-xl mb-2">Has respondido correctamente <span class="font-bold text-green-600">${correctAnswers}</span> de <span class="font-bold">${totalQuestions}</span> preguntas.</p>
+                    <p class="text-2xl font-bold ${percentage >= 60 ? 'text-green-600' : 'text-red-600'}">Calificación: ${percentage}%</p>
+                    <p class="text-sm text-gray-500 mt-2">Área: ${areaNames[currentArea] || 'No seleccionada'} - Estudiante: ${studentName || 'No registrado'}</p>
+                `;
+                
+                // Ocultar contenido del examen y mostrar resultados
+                examContent.classList.add('hidden');
+                resultsDiv.classList.remove('hidden');
+            }
+
+            function resetToAreaSelection() {
+                if (timerInterval) clearInterval(timerInterval);
+                
+                examContent.classList.add('hidden');
+                resultsDiv.classList.add('hidden');
+                areaSelectorDiv.classList.remove('hidden');
+                studentRegistration.classList.add('hidden');
+                
+                // Resetear estado
+                currentArea = null;
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                examData = [];
+                timeLeft = 5400;
+                updateTimerDisplay();
+                studentNameInput.value = '';
+            }
+
+            // --- Event Listeners ---
+            areaSelectors.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const areaNumber = parseInt(this.getAttribute('data-area'));
+                    
+                    // Mostrar registro si está oculto
+                    studentRegistration.classList.remove('hidden');
+                    
+                    // Guardar el área seleccionada para cuando se presione "Comenzar"
+                    startExamBtn.setAttribute('data-selected-area', areaNumber);
+                    
+                    // Scroll suave hacia el registro
+                    studentRegistration.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            startExamBtn.addEventListener('click', function() {
+                studentName = studentNameInput.value.trim();
+                
+                if (!studentName) {
+                    alert('Por favor, ingresa tu nombre para comenzar el examen.');
+                    return;
+                }
+                
+                const selectedArea = parseInt(this.getAttribute('data-selected-area'));
+                if (!selectedArea) {
+                    alert('Por favor, selecciona un área primero.');
+                    return;
+                }
+                
+                // Ocultar selector y registro, mostrar examen
+                areaSelectorDiv.classList.add('hidden');
+                studentRegistration.classList.add('hidden');
+                examContent.classList.remove('hidden');
+                
+                // Cargar el área
+                loadArea(selectedArea);
+            });
+
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion();
+                }
+            });
+
+            nextBtn.addEventListener('click', function() {
+                if (currentQuestionIndex < examData.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }
+            });
+
+            finishBtn.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que deseas finalizar el examen?')) {
+                    finishExam();
+                }
+            });
+
+            cancelBtn.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que deseas cancelar el examen? Todo tu progreso se perderá.')) {
+                    resetToAreaSelection();
+                }
+            });
+
+            anotherExamBtn.addEventListener('click', resetToAreaSelection);
+            homeBtn.addEventListener('click', resetToAreaSelection);
+        });
+    </script>
+</body>
+</html>
